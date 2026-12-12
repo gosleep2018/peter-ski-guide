@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>双板滑雪完全进阶手册 — Peter户外生活（CSIA Lv.3体系）深度精解版</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0b355c;
+      --primary-mid: #16548a;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --success: #047857;
+      --success-soft: #d1fae5;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --shadow: 0 6px 24px rgba(11, 53, 92, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #071e36 0%, #0e3f6e 50%, #1967a8 100%);
+      color: #ffffff;
+      padding: 52px 24px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -100px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 860px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 14px;
+      color: #7dd3fc;
+      margin-bottom: 2px;
+    }
+
+    .stat-box span {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Sticky Nav */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+
+    /* Main */
+    main { padding: 36px 0 72px; }
+
+    .section { margin-bottom: 46px; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .section-num {
+      background: linear-gradient(135deg, var(--primary), var(--primary-mid));
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    /* Lesson Cards */
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-left: 6px solid var(--primary-mid);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .lesson-card.advanced { border-left-color: var(--accent); }
+    .lesson-card.carving { border-left-color: var(--success); }
+    .lesson-card.special { border-left-color: var(--purple); }
+
+    .lesson-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .lesson-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .lesson-tag.adv { background: #e0f2fe; color: #0369a1; }
+    .lesson-tag.carv { background: var(--success-soft); color: var(--success); }
+    .lesson-tag.spec { background: var(--purple-soft); color: var(--purple); }
+
+    .lesson-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .lesson-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .video-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-mid);
+      text-decoration: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 9px;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .video-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .sub-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-heading::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      background: var(--accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .bullet-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 9px;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list li strong {
+      color: var(--text);
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .step-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .step-box .step-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .step-box h4 {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      line-height: 1.68;
+      border: 1px solid transparent;
+    }
+
+    .callout.tip {
+      background: var(--accent-soft);
+      border-color: #bae6fd;
+      color: #0c4a6e;
+    }
+
+    .callout.warn {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+      color: #78350f;
+    }
+
+    .callout.danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .callout.drill {
+      background: var(--success-soft);
+      border-color: #a7f3d0;
+      color: #064e3b;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 14px 16px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    td strong { color: var(--text); }
+
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* Checklist */
+    .checklist-group-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 16px 0 10px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      margin-bottom: 9px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+      font-size: 14.5px;
+    }
+
+    .checklist-item:hover {
+      background: #eef4fa;
+      border-color: #cbd5e1;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist-item.checked {
+      background: #f1f5f9;
+      opacity: 0.72;
+    }
+
+    .checklist-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface);
+    }
+
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 24px; }
+      .lesson-card, .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">YouTube 频道：Peter 户外生活</span>
+        <span class="badge">加拿大 CSIA 3级教练（Gavin &amp; Steven）体系</span>
+        <span class="badge">深度完整版学习手册</span>
+      </div>
+      <h1>双板滑雪从入门到平行、小弯与卡宾全解</h1>
+      <p>系统梳理「Peter 户外生活」全套双板教学脉络（第 1–6 课主线课程 + 专项纠错 + 复杂地形进阶），深度结合生物力学发力细节、常见错误排查、雪鞋雪杖调校与黑道控速省力策略，打造可直接对照上雪练习的实战宝典。</p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong>教学体系来源</strong>
+          <span>北美 CSIA 加拿大双板教练联盟标准阶梯</span>
+        </div>
+        <div class="stat-box">
+          <strong>核心进阶路线</strong>
+          <span>穿鞋压舌 → 犁式外板 → 半犁并板 → 点杖 → 小弯 → 卡宾</span>
+        </div>
+        <div class="stat-box">
+          <strong>核心生物力学原则</strong>
+          <span>外板平衡承重 · 脚踝与股骨旋转 · 上身安静分离</span>
+        </div>
+        <div class="stat-box">
+          <strong>练习防坑铁律</strong>
+          <span>每次上雪只专注 1–2 个动作，绿道定型再上陡坡</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="container nav-links">
+      <a href="#sec-philosophy">1. 底层教学逻辑</a>
+      <a href="#sec-main-courses">2. 第1–6课逐课深度拆解</a>
+      <a href="#sec-special-series">3. 专项纠错与复杂地形课</a>
+      <a href="#sec-mid-errors">4. 70%中级高频错误全解</a>
+      <a href="#sec-qa">5. 实战技术难点深度问答</a>
+      <a href="#sec-black-slope">6. 黑道弯型与省力策略</a>
+      <a href="#sec-checklist">7. 雪道自检打卡清单</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Section 1 -->
+    <section id="sec-philosophy" class="section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div>
+          <h2 class="section-title">Peter（Gavin 教练）教学体系的 4 大底层逻辑</h2>
+          <p class="section-sub">理解“为什么这么练”，比盲目模仿动作外形更重要</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--primary); font-size: 17px; margin-bottom: 8px;">① 外板平衡与旋转是一切平行的基石</h3>
+          <p style="font-size: 14.5px; color: var(--text-secondary);">Gavin 教练反复指出：中初级雪友平行式滑不好（双板分太开、内倒、点杖找不到点、陡坡失控），80%–90% 的根源在于<strong>转弯时重心没有真正平移并压实到外侧板（山下板）</strong>。一旦外板吃住雪面建立稳定支撑，内侧腿就会自然卸力变轻，并板与转向都是水到渠成的结果。</p>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--primary); font-size: 17px; margin-bottom: 8px;">② 区分“旋转雪板”与“雪板走刃”</h3>
+          <p style="font-size: 14.5px; color: var(--text-secondary);">前五课（犁式、半犁、基础平行、小弯）的核心驱动力是<strong>大腿骨（股骨）在髋臼内的独立旋转（Steering）</strong>，配合弯末立刃控速；而第六课（Carving 卡宾）则完全相反——<strong>不旋转雪板，靠脚踝翻转立刃，让雪板自身的侧切弧度切出两条平行雪轨</strong>。混用两套发力逻辑是卡宾练成搓雪的主因。</p>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--primary); font-size: 17px; margin-bottom: 8px;">③ 身体质心（Center of Mass）永远在支撑面之前</h3>
+          <p style="font-size: 14.5px; color: var(--text-secondary);">双板滑行是动态平衡游戏。小腿胫骨必须持续轻顶雪鞋鞋舌，双手端在胸前视野范围内，保持类似打羽毛球/篮球准备接球时的微屈弹性姿态（质心在身体前外侧），双腿才能在髋部下方灵活高频旋转。</p>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--primary); font-size: 17px; margin-bottom: 8px;">④ 减法教学与单一焦点原则</h3>
+          <p style="font-size: 14.5px; color: var(--text-secondary);">滑行时人脑通常只能同时精准控制 <strong>1 到 2 个动作指令</strong>。如果一趟滑行里既想看路线、又想压鞋舌、还想点杖和反弓，必然顾此失彼。正确做法是在最不害怕的平缓绿道上，一趟只练透一个单一动作，练成肌肉记忆后再叠加下一项。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="sec-main-courses" class="section">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div>
+          <h2 class="section-title">核心系统课程：第 1 课 – 第 6 课逐课深度拆解</h2>
+          <p class="section-sub">从穿雪鞋第一天到卡宾双轨刻滑的完整教学档案与分解练习</p>
+        </div>
+      </div>
+
+      <!-- Lesson 1 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <div>
+            <span class="lesson-tag">第 1 课 · 装备调校与运动站姿基准</span>
+            <h3 class="lesson-title">【双板新手入门】如何正确的穿雪鞋？装备穿对了就成功了一半！</h3>
+            <div class="lesson-meta">核心目标：建立正确的鞋内包裹感与脚踝前屈“压鞋舌”发力基准</div>
+          </div>
+          <a class="video-link" href="https://www.youtube.com/watch?v=AMLpWXGOswo" target="_blank">观看第 1 课原视频 ↗</a>
+        </div>
+
+        <div class="sub-heading">标准穿鞋 4 步流程</div>
+        <div class="step-grid">
+          <div class="step-box">
+            <div class="step-num">Step 1 · 整理袜裤</div>
+            <h4>鞋内只留一层袜子</h4>
+            <p>穿专业滑雪袜并拉平所有褶皱；保暖裤/抓绒裤裤腿<strong>绝对不能塞进雪鞋筒里</strong>（拉到雪鞋上方），防止硌痛小腿、阻断血液循环导致脚麻或脚冷。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Step 2 · 顿脚跟入窝</div>
+            <h4>站起前用力磕脚跟</h4>
+            <p>雪鞋放平，掀开内胆鞋舌伸入脚后，先不要急着站起，把脚抬起<strong>用力往地面顿几下脚后跟</strong>，让脚跟彻底退进鞋跟窝最深处。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Step 3 · 分区扣卡扣</div>
+            <h4>脚背微贴、脚踝锁死</h4>
+            <p>脚背前两扣只需轻轻扣上防进雪（死勒会导致足背发麻）；<strong>脚踝转折处的第 3 扣（斜向卡扣）最关键</strong>，需扣紧锁死脚跟，再依次扣紧第 4 扣与顶部魔术贴绑带。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Step 4 · 走步压鞋舌</div>
+            <h4>平地适应前屈弹性</h4>
+            <p>刚穿好先别一次扣到极限，穿着雪鞋在平地走几步，体会<strong>小腿胫骨向前顶压鞋舌</strong>的形变反馈。走路时能压动鞋舌，上雪才能精准控板。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson 2 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <div>
+            <span class="lesson-tag">第 2 课 · 犁式核心发力与外板平衡</span>
+            <h3 class="lesson-title">【双板新手入门】犁式刹车和拐弯！为什么你学平行那么难 原来是犁式没做对？</h3>
+            <div class="lesson-meta">核心目标：告别“死蹬内八字”，在犁式中建立单侧外板承重与股骨旋转能力</div>
+          </div>
+          <a class="video-link" href="https://www.youtube.com/watch?v=Wnjq8kKOwYw" target="_blank">观看第 2 课原视频 ↗</a>
+        </div>
+
+        <ul class="bullet-list">
+          <li><strong>错误犁式 vs 正确犁式：</strong> 很多新手把犁式滑成“双腿僵硬死蹬、用蛮力往外推雪面”，这不仅极易导致膝盖内扣疼痛，而且双腿平均承重（50%:50%）永远转不出平行。正确的犁式依靠的是<strong>脚踝前屈压住鞋舌 + 大腿骨在髋关节内的主动旋转（Steering）</strong>。</li>
+          <li><strong>犁式转弯的本质是“重心单侧转移”：</strong> 准备左转时，把重心明确压到<strong>右侧外板（山下板）</strong>上，让右腿负责支撑与引导转向，左侧内腿随之变轻。</li>
+          <li><strong>单脚犁式进阶检验标准：</strong> 在缓坡犁式转弯中，练到能够<strong>把内侧雪板轻轻抬离雪面几厘米</strong>，仅靠单脚外板旋转就能稳稳转弯并刹停。</li>
+        </ul>
+
+        <div class="callout tip">
+          <strong>Gavin 教练核心洞察：</strong> “不要急着追求双板平行。如果你在犁式阶段就能做到重心完全压在外板、内板随时可以抬起来，那么你离平行式只差最后一层窗户纸；反之，犁式死蹬硬撑的人，练再久平行也只是在甩身子。”
+        </div>
+      </div>
+
+      <!-- Lesson 3 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <div>
+            <span class="lesson-tag">第 3 课 · 半犁式向平行式自然跨越</span>
+            <h3 class="lesson-title">【双板新手入门】犁式转平行原来这么简单？如果你犁式做对的话...</h3>
+            <div class="lesson-meta">核心目标：掌握“出弯并板（Match）”与无点杖阶段的“侧滑入弯过渡”</div>
+          </div>
+          <a class="video-link" href="https://www.youtube.com/watch?v=FT8LaDFVcAk" target="_blank">观看第 3 课原视频 ↗</a>
+        </div>
+
+        <div class="sub-heading">从半犁到全平行的两阶段过渡法</div>
+        <ul class="bullet-list">
+          <li><strong>第一阶段（半犁式出弯并板）：</strong> 入弯时仍可用小犁式建立外侧板支撑；当雪板转过滚落线（指向山脚后）、重心已稳稳压在山下外板上时，内侧腿会自然卸力变轻，此时<strong>轻轻抬起内侧脚跟向外部靠拢</strong>，两块雪板即自然平行滑出弯道。</li>
+          <li><strong>第二阶段（无点杖阶段的平行入弯——侧滑过渡 Side Slip）：</strong> 很多人在出弯并板后，一到下一个入弯又本能把板尾推开成犁式。在还没学点杖前，教练给出了一个极巧妙的过渡技巧：弯末并板后，<strong>双膝微微向山下倾倒做一点点侧滑（Side Slip）</strong>，利用侧滑顺势把板头带向山下，直接平顺地切入下一个平行弯，全程不再打开成犁式。</li>
+        </ul>
+
+        <div class="callout warn">
+          <strong>平行卡壳 2 大核心排查点：</strong><br>
+          1. <strong>一条腿弯、一条腿直：</strong> 转弯时外侧腿蹬得笔直，人变成“人”字形撑在雪面上。腿一旦伸直锁死，股骨就彻底失去了旋转能力。<br>
+          2. <strong>重心情不自禁留在内侧（山上腿）：</strong> 内侧腿还死死踩着雪面承重，自然抬不起来，也收不拢。
+        </div>
+      </div>
+
+      <!-- Lesson 4 -->
+      <div class="lesson-card advanced">
+        <div class="lesson-top">
+          <div>
+            <span class="lesson-tag adv">第 4 课 · 步入高阶平行的必备钥匙</span>
+            <h3 class="lesson-title">【双板进阶】点杖！步入高阶平行必会技能！CSIA Lv.3 Gavin</h3>
+            <div class="lesson-meta">核心目标：用点杖确立换刃时机、构建转弯节奏并引导重心向山下倾倒</div>
+          </div>
+          <a class="video-link" href="https://www.youtube.com/watch?v=ZQU6l_aYrKY" target="_blank">观看第 4 课原视频 ↗</a>
+        </div>
+
+        <ul class="bullet-list">
+          <li><strong>点杖的真实目的：</strong> 绝不是用雪杖支撑体重或把自己推走！点杖发生在一个弯结束、控速完成、准备换刃入下一弯的瞬间，作用是<strong>① 确认转弯时机、② 建立滑行节奏、③ 提供轻触支点引导重心向山下倾倒（Downhill Movement）</strong>，帮助雪板放平进入新弯。</li>
+          <li><strong>点杖落点（直角三角形法则）：</strong> 假想雪板板头与雪鞋中点形成一条直线，点杖点在<strong>板头斜前方</strong>。<strong>弯越小、节奏越快，点杖越靠近板头；弯越大、速度越快，点杖点得越靠前</strong>。</li>
+          <li><strong>标准发力部位（只动手腕与小臂）：</strong> 双手端在身前，大臂撑住保持稳定，点杖时<strong>只动小臂和手腕</strong>轻点雪面；如果抡大臂挥杖，上身重心会立刻被带偏。</li>
+        </ul>
+
+        <div class="callout drill">
+          <strong>教练独家替代练习：双杖拖地滑行（检验重心是否真在山下脚）</strong><br>
+          如果你练点杖总觉得够不着或别扭，说明弯末你的重心还在山上脚！此时先别练点杖，改为<strong>滑行全程让两根雪杖的杖尖都拖在雪面上</strong>：如果山下侧雪杖总是悬空离地，说明重心靠内；只要你能做到<strong>转弯全程双杖都不离雪面</strong>，就证明你的重心已经稳稳压在了山下外板上，随时可以顺利点杖。
+        </div>
+      </div>
+
+      <!-- Lesson 5 -->
+      <div class="lesson-card advanced">
+        <div class="lesson-top">
+          <div>
+            <span class="lesson-tag adv">第 5 课 · CSIA Lv.1 核心考核项目</span>
+            <h3 class="lesson-title">【双板进阶】小弯！能练到这一步的可以轻松考过 CSIA Lv.1 了</h3>
+            <div class="lesson-meta">核心目标：质心前置保持腿部高频灵活性、弯末控速实现匀速小弯</div>
+          </div>
+          <a class="video-link" href="https://www.youtube.com/watch?v=-1pFbylZQBo" target="_blank">观看第 5 课原视频 ↗</a>
+        </div>
+
+        <ul class="bullet-list">
+          <li><strong>保持“质心（Center of Mass）”在身体前外侧：</strong> 就像打羽毛球、篮球或乒乓球防守时的准备姿势（双脚原地同时微跳落地瞬间的微屈姿态），质心位于身体前外侧，双腿在髋部下方才能具备极高的旋转灵活性；一旦站直，质心跑回体内，腿就转不动了。</li>
+          <li><strong>用“弯末立刃”实现匀速小弯：</strong> 小弯是“过滚落线微加速 → 弯末立刃减速”的连续循环。每转完一个弯，要把<strong>支撑腿（Base of Support）稳稳踩在质心正下方</strong>，利用弯道结尾的咬雪来把速度控住。初练小弯不求频率快，先把每个弯的结尾做扎实。</li>
+          <li><strong>站距对弯型的影响：</strong> 双脚站距略窄更容易高频旋转（适合小弯）；双脚站距略宽更容易立刃稳定（适合卡宾大弯）。</li>
+        </ul>
+
+        <div class="callout drill">
+          <strong>小弯两大核心拆解训练（组合即成标准小弯）：</strong><br>
+          1. <strong>轴转横滑降（Pivot Slips）：</strong> 雪板板底放平不立刃，在顺着雪道横滑降的过程中，练习双腿在髋关节内的纯左右旋转，上半身始终朝向山脚，培养腿部独立转动能力。<br>
+          2. <strong>冰球弯（Hockey Turns）：</strong> 注意不是把板尾往外死推搓雪，而是主动旋转雪板方向后，在弯末果断立刃咬住雪面刹停，专门强化弯末控速能力。将“轴转”与“冰球弯刹停”连贯起来并留住一点速度，就是标准小弯。
+        </div>
+      </div>
+
+      <!-- Lesson 6 -->
+      <div class="lesson-card carving">
+        <div class="lesson-top">
+          <div>
+            <span class="lesson-tag carv">第 6 课 · 摆脱搓雪，切出双轨弧线</span>
+            <h3 class="lesson-title">【双板教学】Carving 大弯详细教学！Gavin老师回来啦！</h3>
+            <div class="lesson-meta">核心目标：脚踝翻滚入刃、滚落线前提前咬雪、利用反弓提高立刃角</div>
+          </div>
+          <a class="video-link" href="https://www.youtube.com/watch?v=-8FPqApJw5g" target="_blank">观看第 6 课原视频 ↗</a>
+        </div>
+
+        <ul class="bullet-list">
+          <li><strong>卡宾（Carving）的本质：</strong> 完全放弃前五课的“旋转雪板”，靠<strong>翻转脚踝让雪板立刃</strong>，利用现代双板的侧切弧度（Sidecut）与板身形变，让雪板自己带着你沿着弧线滑行，在雪面上留下<strong>两条清晰平行的细轨</strong>。</li>
+          <li><strong>第一驱动力是“脚踝翻转”，严禁揉膝盖：</strong> 脚踝是最靠近雪板的关节。入刃时只做<strong>脚踝向弯内翻转</strong>，不要把膝盖往弯里硬揉（揉膝盖会导致关节扭伤且破坏外板承重）。</li>
+          <li><strong>速度起来后如何提高立刃角（防侧滑脱轨）：</strong> 速度越快离心力越大，需要更高的立刃角才能抓牢雪面。此时通过<strong>① 提起内侧髋部（内胯上提）、② 身体顺势向弯内倾斜、③ 外侧肩膀微向山下方向下压（形成反弓）</strong>，把压力稳稳锁在山外侧雪板的钢边上。</li>
+          <li><strong>必须在“滚落线之前”提前咬刃：</strong> 真正的卡宾不能等雪板指向山脚（过了滚落线）再立刃（那必然搓雪）；必须在<strong>进入滚落线之前</strong>就顺着雪板当前的斜向走线提前翻脚踝咬住雪面，才能走出完整饱满的上半个弯。</li>
+          <li><strong>如何自由收放卡宾弯的大小：</strong> 想要把卡宾大弯收小，有两个方法：① <strong>弯末提前释放脚下压力</strong>，提早放平雪板进入下一弯；② 在过滚落线后的高刃状态下，<strong>给大腿加入一点点旋转</strong>来收紧转弯半径。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="sec-special-series" class="section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div>
+          <h2 class="section-title">Peter 频道专项纠错与复杂地形拓展课程清单</h2>
+          <p class="section-sub">针对不同瓶颈期的定向补强视频索引（建议按需针对性观看）</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">专题名称与链接</th>
+              <th style="width: 14%;">主讲教练</th>
+              <th style="width: 26%;">针对的核心痛点</th>
+              <th style="width: 36%;">核心教学要点与练习方法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=hC49fjmnUW0" target="_blank" style="color: var(--primary-mid); font-weight: 700;">CSIA 3级教练纠正常见双板中级错误（70%人都有）↗</a></td>
+              <td>Steven 教练<br>(早期经典长片)</td>
+              <td>重心后坐、上身甩弯成倒八字、站得太直导致“假分离/假反弓”。</td>
+              <td>① 视线看前 5–10 米、双手端身前；<br>② 蹲低找到关节中间活动区间（Mid-range）；<br>③ <strong>弯末外侧手摸外侧膝盖</strong>防向山上倾倒；<br>④ 进阶双手握杖在膝盖下方朝山下伸展。</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=_O8mjcFi9Kg" target="_blank" style="color: var(--primary-mid); font-weight: 700;">滑双板的你有以下常见错误动作么？↗</a></td>
+              <td>CSIA 3级教练</td>
+              <td>“拳击手”出拳甩臂、甩屁股失控。</td>
+              <td>① 检视转弯时外侧手是否越过身体中线往前出拳；<br>② 双手稳定在雪道两侧，胸口朝向山脚；<br>③ 练双手平端雪杖强制隔离上下半身。</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=3A79AcRsZmw" target="_blank" style="color: var(--primary-mid); font-weight: 700;">最最常见的双板新手滑雪错误？如何改正？↗</a></td>
+              <td>Gavin 教练</td>
+              <td>新手期重心靠后、双腿僵硬、用身体硬拧转弯。</td>
+              <td>重申屈踝顶鞋舌与外板平衡建立，纠正依赖雪板惯性横推搓雪的习惯。</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=8aF9Wmdq29s" target="_blank" style="color: var(--primary-mid); font-weight: 700;">双板练习小弯常见问题？↗</a></td>
+              <td>Gavin 教练</td>
+              <td>小弯滑成扭屁股、频率越滑越快刹不住、上身跟着左右晃。</td>
+              <td>强调小弯的节奏控制源于弯末支撑腿回到质心正下方，通过轴转横滑降分离腿部旋转。</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=9OxjWsPUR00" target="_blank" style="color: var(--primary-mid); font-weight: 700;">双板大弯 Carving 常见问题和练习方法 ↗</a></td>
+              <td>Gavin 教练</td>
+              <td>卡宾入刃搓雪、内腿承重内倒、站距宽窄把握不准。</td>
+              <td>演示<strong>单腿入刃练习</strong>（验证外板抓雪能力）、<strong>进阶 Wide Pass Turn</strong>，解析站距对立刃稳定性的影响。</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=Cb0Ejjalnnk" target="_blank" style="color: var(--primary-mid); font-weight: 700;">双板怎么滑粉雪？怎么滑蘑菇？↗</a></td>
+              <td>Gavin 教练</td>
+              <td>一进粉雪就插板头、一上蘑菇包（Moguls）就飞出去。</td>
+              <td>将第 5 课小弯的质心控制与腿部屈伸吸收（Absorption）迁移到复杂非机压地形。</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=XOQl-cQMm4U" target="_blank" style="color: var(--primary-mid); font-weight: 700;">双板新手进阶底层逻辑 &amp; 上身带转纠错 ↗</a></td>
+              <td>Peter &amp; 教练<br>(2025–2026)</td>
+              <td>90% 雪友都有的上身带转、平行过渡卡顿。</td>
+              <td>复盘上下身分离与外板承重底层逻辑，强化“腿转胸不转”的身体控制。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section id="sec-mid-errors" class="section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div>
+          <h2 class="section-title">70% 中级雪友三大高频错误深度剖析（含 `t=757s` 精讲）</h2>
+          <p class="section-sub">对照自拍视频排查，精准定位自己卡在哪个环节</p>
+        </div>
+      </div>
+
+      <div class="card" style="border-left: 5px solid var(--warn);">
+        <h3 style="color: var(--warn); font-size: 18px; margin-bottom: 10px;">错误一：重心后坐（Backseat）—— 一切失控的源头</h3>
+        <div class="grid-2">
+          <div>
+            <p style="font-size: 14.5px; margin-bottom: 8px;"><strong>三大诱因：</strong></p>
+            <ul class="bullet-list">
+              <li><strong>心理恐惧：</strong> 面对陡坡或加速时，本能地把身体往山坡上方躲。</li>
+              <li><strong>手位掉落：</strong> 双手放到身体两侧或屁股后面（手一往后放，人就会极其自然地后坐）。</li>
+              <li><strong>低头看板：</strong> 总是低头盯着脚下确认雪板有没有打架，低头直接破坏脊柱与重心前倾。</li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-size: 14.5px; margin-bottom: 8px;"><strong>三招立竿见影改法：</strong></p>
+            <ul class="bullet-list">
+              <li><strong>抬眼看远：</strong> 视线从板前 1–2 米拉远到前方 <strong>5–10 米</strong>。</li>
+              <li><strong>手在身前视野内：</strong> 双手自然端在身体前方，保证雪镜余光能看到双手手套。</li>
+              <li><strong>雪镜下缘自检：</strong> 滑行时雪镜最下方边缘能刚好看到两块雪板的板头；一旦看不到板头，说明已经后坐。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-left: 5px solid var(--danger);">
+        <h3 style="color: var(--danger); font-size: 18px; margin-bottom: 10px;">错误二：“拳击手”错误与上身带转（Upper Body Rotation）</h3>
+        <div class="grid-2">
+          <div>
+            <p style="font-size: 14.5px; margin-bottom: 8px;"><strong>动作表现与危害：</strong></p>
+            <ul class="bullet-list">
+              <li><strong>拳击手出拳：</strong> 转弯时外侧手臂像打拳击一样往前甩出、越过身体中线，左右交替挥臂。</li>
+              <li><strong>整体旋转成倒八字：</strong> 上半身和肩膀跟着雪板一起转动，导致转弯过度、雪板变成倒八字甚至倒滑摔倒。</li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-size: 14.5px; margin-bottom: 8px;"><strong>纠正方法：</strong></p>
+            <ul class="bullet-list">
+              <li><strong>双手归位雪道两侧：</strong> 两只手稳定待在雪道（山坡）两侧，不随转弯大幅前后摆动。</li>
+              <li><strong>胸口（拉链）锁向山脚：</strong> 保持 Quiet Upper Body（安静的上半身），只让下半身在髋部下方独立拧转。</li>
+              <li><strong>端盘子练习：</strong> 双手横着平端两根雪杖在胸前滑行，强迫雪杖始终与山脚垂直。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-left: 5px solid var(--purple);">
+        <h3 style="color: var(--purple); font-size: 18px; margin-bottom: 10px;">错误三：假分离 / 假反弓（Fake Angulation · 视频 12:37 核心重点）</h3>
+        <p style="font-size: 14.5px; color: var(--text-secondary); margin-bottom: 12px;">这是很多进阶雪友最容易踩的坑：知道上下身分离要“朝向山脚”，于是转弯时刻意<strong>把头和双手扭向山脚</strong>，但实际上<strong>胸口拉链和整个躯干依然跟着雪板朝向雪道侧面</strong>（Steven 教练直言这是“自欺欺人”）。同时，站姿过直、缺乏屈伸起伏，导致弯末身体向山坡上方倾倒，承重脚错误地从外侧脚变成内侧脚。</p>
+        <div class="step-grid">
+          <div class="step-box">
+            <div class="step-num">纠正第 1 步</div>
+            <h4>蹲低进入 Mid-range</h4>
+            <p>放弃直挺挺站姿，主动屈膝屈髋降低重心，找到关节既能收缩（Bend）又能伸展（Extend）的中间活动区间，内侧肩膀才能顺利往前送出。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">纠正第 2 步</div>
+            <h4>外侧手摸外侧膝盖</h4>
+            <p>弯道结束阶段，用<strong>外侧手（山下手）去触碰外侧腿的膝盖</strong>（前侧或外侧均可）。这会强迫上半身向山下微压、阻止向山上倾倒，瞬间把重心拉回外板。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">纠正第 3 步</div>
+            <h4>膝盖下方双手握杖朝山下</h4>
+            <p>摸膝盖熟练后，双手握住雪杖，把雪杖横在<strong>膝盖下方的位置朝向山脚伸出</strong>。此时雪板横切雪道，而上身拉链已真正朝向山脚，形成真反弓。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section id="sec-qa" class="section">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <div>
+          <h2 class="section-title">实战技术难点深度问答汇总</h2>
+          <p class="section-sub">打通视线、板距、陡坡屈膝与装备细节的实操疑问</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--primary); font-size: 16.5px; margin-bottom: 10px;">1. 视线引导（看前进方向）与上下身分离（朝山脚）怎么配合？</h3>
+          <p style="font-size: 14px; margin-bottom: 8px;"><strong>核心口诀：“胸口归山脚，眼睛归路线”。</strong></p>
+          <ul class="bullet-list">
+            <li><strong>不看雪板头，也不死盯山脚正下方：</strong> 死盯山脚正下方会导致内腿没被激活、不知道往哪拐、拐多大角度。</li>
+            <li><strong>过滚落线前先看斜下方：</strong> 到达滚落线准备回山时，用<strong>眼球（或极轻微转头）</strong>提前看向下一个弯的出口（山坡斜下方 10 点或 2 点钟方向），激活大脑对内腿收腿幅度的精准反馈。</li>
+            <li><strong>关键隔离：</strong> 眼睛往左前方看时，<strong>有意识锁住右肩和胸口不跟转</strong>，分离就不会破坏。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--primary); font-size: 16.5px; margin-bottom: 10px;">2. 双板分得太开（站姿过宽）怎么针对性纠正？</h3>
+          <p style="font-size: 14px; margin-bottom: 8px;"><strong>本质是重心没彻底移到外板，内腿为了求稳向外撇开增加支撑面积。</strong></p>
+          <ul class="bullet-list">
+            <li><strong>100% 压实外板：</strong> 外板踩实吃住雪后，内腿瞬间变轻，主动往外膝方向靠拢（保持一拳到一胯宽）。</li>
+            <li><strong>双脚踝同步倾倒立刃：</strong> 内脚小脚趾一侧同步发力立刃，防止内腿偷懒拖在后面。</li>
+            <li><strong>三大专项练习：</strong> ① <strong>抬内侧板练习</strong>（过滚落线后把内侧板尾甚至整块板抬离雪面几厘米，逼迫单脚支撑）；② 双膝想象夹着一个雪球；③ 缓坡刻意练“并腿小弯”矫枉过正。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--primary); font-size: 16.5px; margin-bottom: 10px;">3. 坡陡时山下脚不由自主伸得很直很长怎么办？</h3>
+          <p style="font-size: 14px; margin-bottom: 8px;"><strong>原因：心理紧张后坐 + 坡度变陡后没有主动大幅折叠山上腿。</strong></p>
+          <ul class="bullet-list">
+            <li><strong>主动折叠山上腿（内侧腿）：</strong> 坡越陡地面落差越大，越要把山上腿大幅度往上收、折叠起来（膝盖和髋部同时弯曲，像往屁股方向提脚），山下腿才能保持微屈有弹性的支撑角。</li>
+            <li><strong>小腿顶鞋舌 + 上身随坡倾倒：</strong> 胸口和髋部跟着坡度向下压（身体垂直于雪面而非地平线），防止后坐把前腿拉直。</li>
+            <li><strong>横向推胯，绝非向后坐椅子：</strong> 骨盆在前后两堵假想玻璃墙之间纯横向向山内侧平移，臀部不往后坠，保证脚掌前部踩实、鞋舌压力不丢。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--primary); font-size: 16.5px; margin-bottom: 10px;">4. 雪鞋后跟能抬起紧哪个卡扣？雪杖该放多高？</h3>
+          <ul class="bullet-list">
+            <li><strong>雪鞋后跟抬起解决办法：</strong> 顿脚跟后，<strong>优先调紧脚踝转折处的第 3 个斜向卡扣</strong>（45°斜向下把脚跟推进跟窝），配合第 4 扣与顶部魔术贴绑带；切忌死勒脚背前两扣（防脚跟无效且导致足背发麻）。若仍略空，可在内胆外侧脚踝处加贴蝴蝶贴（J-Bars）或换支撑鞋垫。</li>
+            <li><strong>雪杖静态长度：</strong> 倒握雪轮下方、杖柄顶地时，大臂下垂小臂平举呈 <strong>90° 直角</strong>（约 115–120 cm，练小弯可选略短 2–5 cm）。</li>
+            <li><strong>动态握持姿势：</strong> 双手在肚脐与胸口下缘之间（身前 20–30 cm，余光可见手套），手肘微屈 100°–110°，杖杆向后下方倾斜 30°–45°，点杖只动手腕。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6 -->
+    <section id="sec-black-slope" class="section">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <div>
+          <h2 class="section-title">黑道实战指南：安全控速 vs 最省力弯型选择</h2>
+          <p class="section-sub">黑道的核心不是拼速度，而是如何平稳地消耗重力势能</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">弯型策略</th>
+              <th style="width: 22%;">控速与地形适应性</th>
+              <th style="width: 24%;">体能消耗与省力程度</th>
+              <th style="width: 36%;">黑道实战应用场景与核心口诀</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>高频小弯</strong></td>
+              <td><strong>安全与控速最强</strong><br>高频横切限制下坠距离，可随时变线避开雪包、冰面与人群。</td>
+              <td><strong>较费力</strong><br>每 1 秒左右需快速换刃制动，股四头肌持续高频率离心收缩，易酸胀“烧腿”。</td>
+              <td><strong>保命与复杂地形首选：</strong> 初上黑道、窄道、冰面或大雪包（蘑菇）路段必用，先把速度锁死在舒适区。</td>
+            </tr>
+            <tr>
+              <td><strong>慢节奏中弯</strong><br><span style="font-size: 12px; color: var(--success); font-weight: 700;">（拉长横切回山）</span></td>
+              <td><strong>控速良好</strong><br>依赖较宽阔平整的机压雪道，通过完整回山横切卸掉速度。</td>
+              <td><strong>黑道最省力！</strong><br>单次压力温和，利用斜向横切让坡度自然减速，省去猛搓急刹损耗，呼吸有喘息窗口。</td>
+              <td><strong>省力续航首选：</strong> 宽阔平整黑道上，贯彻<strong>“不抢弯、多横切、慢节奏”</strong>——每滑完一个弯允许自己在斜向横切线上多滑 1–2 秒喘口气，等自然降速后再柔和换刃入下一弯。</td>
+            </tr>
+            <tr>
+              <td><strong>高速大弯</strong></td>
+              <td><strong>控速最弱、风险最高</strong><br>顺滚落线俯冲加速极快，刹车距离极长，窄道极易撞人。</td>
+              <td><strong>最费力</strong><br>弯底回山时外侧腿需对抗数倍于体重的离心力压力，对核心与装备支撑要求极高。</td>
+              <td>仅限完全无人的宽阔粉雪黑道或专业竞技训练道的高阶滑手，常规黑道不建议。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 7 -->
+    <section id="sec-checklist" class="section">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <div>
+          <h2 class="section-title">雪道实战自检打卡清单（支持交互勾选）</h2>
+          <p class="section-sub">每次上雪前或坐缆车休息时对照自查，每次只攻克 1–2 项</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="checklist-group-title">一、 穿戴与基础站姿自检</div>
+        <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked')"><span><strong>雪鞋穿戴规范：</strong> 裤腿未塞入鞋筒，顿脚跟后拧紧第 3 个脚踝卡扣，前压鞋舌脚跟零抬起，脚背前两扣不勒麻。</span></label>
+        <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked')"><span><strong>视线与雪杖握持：</strong> 眼睛看前方 5–10 米（不低头看雪板），双手端在身前腰腹高度，余光可见手套，杖尖朝后下方倾斜。</span></label>
+
+        <div class="checklist-group-title">二、 平行式与上下身分离自检</div>
+        <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked')"><span><strong>外板 100% 承重：</strong> 过滚落线后重心稳稳压在山下外板，内侧板自然变轻并可轻松抬起，不出现双板分太开或外腿蹬直。</span></label>
+        <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked')"><span><strong>胸口朝向与视线引导：</strong> 胸口拉链稳定朝向山脚，过滚落线前眼球提前看斜下方弯道出口，同时锁住外侧肩不出拳、不跟转。</span></label>
+        <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked')"><span><strong>告别假反弓：</strong> 保持膝髋微屈起伏（Mid-range），弯末外侧手能轻松触碰外侧膝盖，身体绝不向山坡上方倾倒。</span></label>
+
+        <div class="checklist-group-title">三、 陡坡、点杖与高阶弯型自检</div>
+        <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked')"><span><strong>陡坡折叠缓冲：</strong> 主动折叠抬高山上腿，小腿持续顶住鞋舌，骨盆纯横向推胯立刃而非屁股往后坐。</span></label>
+        <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked')"><span><strong>点杖节奏与双杖拖地：</strong> 点杖只动手腕轻点板头斜前方，大臂不抡动；双杖拖地滑行时山下侧雪杖全程贴雪不离地。</span></label>
+        <label class="checklist-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked')"><span><strong>小弯与卡宾区分：</strong> 练小弯保持质心前置、轴转+弯末咬雪控速；练卡宾仅靠脚踝翻滚在滚落线前提前入刃，不揉膝盖、不搓板尾。</span></label>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    整理自 YouTube「Peter 户外生活」双板教学系列（CSIA Lv.3 Gavin &amp; Steven 教练） · 祝滑行安全、雪技精进！
+  </footer>
+
+</body>
+</html>
